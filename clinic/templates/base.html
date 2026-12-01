@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ClinicCare</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">✚ ClinicCare</a>
+    <nav>
+      <a id="nav-home" href="/">Dashboard</a>
+      <a id="nav-patients" href="/patients">Patients</a>
+      <a id="nav-doctors" href="/doctors">Doctors</a>
+      <a id="nav-appointments" href="/appointments">Appointments</a>
+      <a id="nav-invoices" href="/invoices">Billing</a>
+      <a id="nav-notifications" href="/notifications">Notifications</a>
+    </nav>
+  </header>
+  <main>
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+      <div class="flash flash-{{ category }}">{{ message }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

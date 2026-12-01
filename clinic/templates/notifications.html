@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Notifications sent</h1>
+<table id="notifications-table">
+  <tr><th>To</th><th>Subject</th><th>Message</th><th>Status</th></tr>
+  {% for n in notifications %}
+  <tr><td>{{ n.recipient }}</td><td>{{ n.subject }}</td><td>{{ n.message }}</td>
+      <td><span class="badge badge-{{ n.status|lower }}">{{ n.status }}</span></td></tr>
+  {% else %}
+  <tr><td colspan="4" class="empty">Nothing sent yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
