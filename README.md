@@ -7,3 +7,4 @@ Clinic appointment and billing system (CSE 3206).
 - Doctors
 - Appointments
 - Notifications
+- Billing
