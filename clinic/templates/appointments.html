@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Appointments</h1>
+<form method="post" class="form" id="book-form">
+  <label>Patient
+    <select name="patient_id" id="patient_id">
+      {% for p in patients %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Doctor
+    <select name="doctor_id" id="doctor_id">
+      {% for d in doctors %}<option value="{{ d.id }}">Dr. {{ d.name }} ({{ d.specialization }})</option>{% endfor %}
+    </select>
+  </label>
+  <label>Date <input name="date" id="date" type="date"></label>
+  <label>Time <input name="time" id="time" placeholder="HH:MM, e.g. 10:30"></label>
+  <label>Visit type
+    <select name="visit_type" id="visit_type">
+      <option value="new">New visit</option>
+      <option value="follow_up">Follow-up (50% fee)</option>
+    </select>
+  </label>
+  <button type="submit" id="book">Book</button>
+</form>
+<h2>All appointments</h2>
+<table id="appointments-table">
+  <tr><th>#</th><th>Date</th><th>Time</th><th>Patient</th><th>Doctor</th><th>Visit</th><th>Status</th><th></th></tr>
+  {% for a in appointments %}
+  <tr id="appt-{{ a.id }}">
+    <td>{{ a.id }}</td><td>{{ a.date }}</td><td>{{ a.time }}</td><td>{{ a.patient_name }}</td>
+    <td>Dr. {{ a.doctor_name }}</td><td>{{ a.visit_type }}</td>
+    <td><span class="badge badge-{{ a.status|lower }}">{{ a.status }}</span></td>
+    <td>{% if a.status == "BOOKED" %}
+      <form method="post" action="/appointments/{{ a.id }}/cancel"><button class="small danger">Cancel</button></form>
+    {% endif %}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="8" class="empty">No appointments yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

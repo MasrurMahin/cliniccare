@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Doctors</h1>
+<form method="post" class="form">
+  <label>Name <input name="name"></label>
+  <label>Specialization <input name="specialization"></label>
+  <label>Consultation fee (BDT) <input name="fee"></label>
+  <button type="submit">Add doctor</button>
+</form>
+<h2>All doctors</h2>
+<table id="doctors-table">
+  <tr><th>#</th><th>Name</th><th>Specialization</th><th class="num">Fee (BDT)</th></tr>
+  {% for d in doctors %}
+  <tr><td>{{ d.id }}</td><td>Dr. {{ d.name }}</td><td>{{ d.specialization }}</td><td class="num">{{ "%.2f"|format(d.fee) }}</td></tr>
+  {% else %}
+  <tr><td colspan="4" class="empty">No doctors yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

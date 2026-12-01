@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Billing</h1>
+<table id="invoices-table">
+  <tr><th>#</th><th>Appointment</th><th class="num">Amount (BDT)</th><th>Fee rule</th><th>Status</th><th>Transaction</th><th>Pay</th></tr>
+  {% for i in invoices %}
+  <tr id="invoice-{{ i.id }}">
+    <td>{{ i.id }}</td><td>#{{ i.appointment_id }}</td><td class="num">{{ "%.2f"|format(i.amount) }}</td>
+    <td>{{ i.fee_rule }}</td><td><span class="badge badge-{{ i.status|lower }}">{{ i.status }}</span></td>
+    <td>{{ i.transaction_id or "—" }}</td>
+    <td>{% if i.status == "UNPAID" %}
+      <form method="post" action="/invoices/{{ i.id }}/pay" class="pay-form">
+        <select name="method" class="method">{% for m in methods %}<option>{{ m }}</option>{% endfor %}</select>
+        <input name="card_number" placeholder="Card no. (card)" size="17">
+        <input name="wallet_number" placeholder="Wallet no. (bKash/Nagad)" size="16">
+        <button class="small pay">Pay</button>
+      </form>
+    {% endif %}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="7" class="empty">No invoices yet. Book an appointment first.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
