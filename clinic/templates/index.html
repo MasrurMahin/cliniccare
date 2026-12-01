@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<section class="cards">
+  <div class="card"><span class="label">Patients</span><span class="value" id="count-patients">{{ counts.patients }}</span></div>
+  <div class="card"><span class="label">Doctors</span><span class="value" id="count-doctors">{{ counts.doctors }}</span></div>
+  <div class="card"><span class="label">Booked appointments</span><span class="value" id="count-booked">{{ counts.booked }}</span></div>
+  <div class="card"><span class="label">Revenue (BDT)</span><span class="value" id="count-revenue">{{ "%.2f"|format(counts.revenue) }}</span></div>
+</section>
+<p><a class="button" href="/appointments">+ Book appointment</a></p>
+{% endblock %}

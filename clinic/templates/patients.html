@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Patients</h1>
+<form method="post" class="form">
+  <label>Full name <input name="name" id="name"></label>
+  <label>Email <input name="email" id="email"></label>
+  <label>Mobile (01XXXXXXXXX) <input name="phone" id="phone"></label>
+  <label>Age <input name="age" id="age"></label>
+  <button type="submit" id="save">Register patient</button>
+</form>
+<h2>All patients</h2>
+<table id="patients-table">
+  <tr><th>#</th><th>Name</th><th>Email</th><th>Phone</th><th class="num">Age</th></tr>
+  {% for p in patients %}
+  <tr><td>{{ p.id }}</td><td>{{ p.name }}</td><td>{{ p.email }}</td><td>{{ p.phone }}</td><td class="num">{{ p.age }}</td></tr>
+  {% else %}
+  <tr><td colspan="5" class="empty">No patients yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
