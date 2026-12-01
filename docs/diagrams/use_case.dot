@@ -1,0 +1,11 @@
+digraph U {
+  graph [rankdir=LR, fontname="Helvetica", dpi=170, nodesep=0.25, ranksep=1.0];
+  node [fontname="Helvetica", fontsize=11]; edge [arrowhead=none, color="#555555"];
+  R [shape=none, label="🧍\nReceptionist"]; P [shape=none, label="🧍\nPatient"];
+  subgraph cluster_s { label="ClinicCare"; style=rounded; color="#0f766e";
+    node [shape=ellipse, style=filled, fillcolor="#ECFDF5", color="#0f766e"];
+    U1 [label="UC1 Register patient"]; U2 [label="UC2 Add doctor"]; U3 [label="UC3 Book appointment"];
+    U4 [label="UC4 Cancel appointment"]; U5 [label="UC5 Pay invoice"]; U6 [label="UC6 Send notification"]; U7 [label="UC7 View dashboard"]; }
+  R -> {U1 U2 U3 U4 U5 U7}; U6 -> P;
+  edge [style=dashed, arrowhead=vee, fontsize=9]; U3 -> U6 [label="«include»"]; U4 -> U6 [label="«include»"];
+}

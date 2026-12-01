@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- Hand-drawn style mock-up made before coding. Open in a browser. -->
+<html><head><meta charset="utf-8"><title>ClinicCare mock-up</title>
+<style>
+ body{font-family:"Comic Sans MS","Comic Neue",cursive;padding:20px;color:#333}
+ .screen{width:720px;border:3px solid #333;border-radius:6px;margin-bottom:28px;padding-bottom:14px}
+ .title{background:#eee;border-bottom:2px solid #333;padding:6px 12px;font-weight:bold}
+ .nav{padding:8px 12px;border-bottom:2px dashed #999;font-size:14px}.nav span{margin-right:14px;text-decoration:underline}
+ .body{padding:10px 16px}.input{display:inline-block;border:2px solid #333;border-radius:4px;height:24px;width:55%;vertical-align:middle}
+ .row{margin:8px 0}.row label{display:inline-block;width:110px}.btn{border:2px solid #333;border-radius:14px;padding:3px 14px;background:#ddd;font-weight:bold}
+ table{border-collapse:collapse;width:100%;font-size:13px;margin-top:10px}td,th{border:2px solid #333;padding:4px}.note{color:#b00;font-size:13px}
+</style></head><body>
+<div class="screen" id="m-book"><div class="title">ClinicCare — Appointments (mock-up 1/2)</div>
+<div class="nav"><span>Dashboard</span><span>Patients</span><span>Doctors</span><span>Appointments</span><span>Billing</span><span>Notifications</span></div>
+<div class="body">
+ <div class="row"><label>Patient</label><span class="input">Sadia Islam ▾</span></div>
+ <div class="row"><label>Doctor</label><span class="input">Dr. Farhana (Cardiology) ▾</span></div>
+ <div class="row"><label>Date</label><span class="input" style="width:25%">📅</span> <span class="note">← past date = error</span></div>
+ <div class="row"><label>Time</label><span class="input" style="width:15%">10:30</span> <span class="note">← taken slot = "already booked"</span></div>
+ <div class="row"><label>Visit type</label>( ) New &nbsp; ( ) Follow-up (50%)</div>
+ <span class="btn">Book</span> <span class="note">→ creates invoice + sends email automatically</span>
+ <table><tr><th>#</th><th>Date</th><th>Patient</th><th>Doctor</th><th>Status</th><th></th></tr>
+ <tr><td>1</td><td>2027-01-11 10:00</td><td>Sadia</td><td>Farhana</td><td>BOOKED</td><td>[Cancel]</td></tr></table>
+</div></div>
+<div class="screen" id="m-billing"><div class="title">ClinicCare — Billing (mock-up 2/2)</div>
+<div class="nav"><span>Dashboard</span><span>Patients</span><span>Doctors</span><span>Appointments</span><span>Billing</span><span>Notifications</span></div>
+<div class="body"><table><tr><th>#</th><th>Amount</th><th>Fee rule</th><th>Status</th><th>Pay</th></tr>
+ <tr><td>1</td><td>700.00</td><td>senior 30% off</td><td>UNPAID</td><td>[cash|card|bKash ▾] [number] <span class="btn">Pay</span></td></tr>
+ <tr><td>2</td><td>500.00</td><td>follow-up 50%</td><td>PAID</td><td>BK-8F2A1C</td></tr></table>
+ <p class="note">Cancel a paid appointment → invoice becomes REFUNDED automatically.</p></div></div>
+</body></html>

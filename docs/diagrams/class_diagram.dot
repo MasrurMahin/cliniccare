@@ -1,0 +1,37 @@
+// UML class diagram. Render: dot -Tpng class_diagram.dot -o ../images/class_diagram.png
+digraph G {
+  graph [rankdir=LR, fontname="Helvetica", dpi=170, nodesep=0.3, ranksep=0.6, splines=polyline];
+  node [shape=plain, fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica", fontsize=9, color="#333333"];
+  PatientService [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4"><tr><td bgcolor="#E8F5E9"><b>PatientService</b></td></tr><tr><td align="left">+ register(name, email, phone, age)<br align="left"/>+ list()<br align="left"/></td></tr></table>>];
+  DoctorService [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4"><tr><td bgcolor="#E8F5E9"><b>DoctorService</b></td></tr><tr><td align="left">+ add(name, specialization, fee)<br align="left"/>+ list()<br align="left"/></td></tr></table>>];
+  AppointmentService [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4"><tr><td bgcolor="#E8F5E9"><b>AppointmentService</b></td></tr><tr><td align="left">- events: EventBus<br align="left"/></td></tr><tr><td align="left">+ book(patient, doctor, date, time, visit_type)<br align="left"/>+ cancel(appointment_id)<br align="left"/></td></tr></table>>];
+  EventBus [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4"><tr><td bgcolor="#FFF3E0"><b>EventBus</b><br/><i>«Observer»</i></td></tr><tr><td align="left">- listeners: dict<br align="left"/></td></tr><tr><td align="left">+ subscribe(event, listener)<br align="left"/>+ publish(event, data)<br align="left"/></td></tr></table>>];
+  BillingService [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4"><tr><td bgcolor="#E8F5E9"><b>BillingService</b></td></tr><tr><td align="left">- payment_factory: PaymentFactory<br align="left"/></td></tr><tr><td align="left">+ on_appointment_booked(appointment)<br align="left"/>+ on_appointment_cancelled(appointment)<br align="left"/>+ pay(invoice_id, method, details)<br align="left"/></td></tr></table>>];
+  NotificationService [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4"><tr><td bgcolor="#E8F5E9"><b>NotificationService</b></td></tr><tr><td align="left">- sender<br align="left"/></td></tr><tr><td align="left">+ on_appointment_booked(appointment)<br align="left"/>+ on_appointment_cancelled(appointment)<br align="left"/></td></tr></table>>];
+  Repository [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4"><tr><td bgcolor="#F3E5F5"><b>Repository</b></td></tr><tr><td align="left">- db_path<br align="left"/></td></tr><tr><td align="left">+ add_patient() / get_patient()<br align="left"/>+ add_doctor() / get_doctor()<br align="left"/>+ add_appointment() / is_slot_taken()<br align="left"/>+ add_invoice() / update_invoice()<br align="left"/>+ add_notification() ...<br align="left"/></td></tr></table>>];
+  DB [shape=cylinder, style=filled, fillcolor="#EDE7F6", label="SQLite", fontsize=10];
+  FeeRule [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4"><tr><td bgcolor="#FFF3E0"><i>«abstract»</i><br/><b>FeeRule</b><br/><i>«Strategy»</i></td></tr><tr><td align="left">+ calculate(fee): float<br align="left"/></td></tr></table>>];
+  StandardFee [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3"><tr><td><b>StandardFee</b> (100%)</td></tr></table>>];
+  FollowUpFee [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3"><tr><td><b>FollowUpFee</b> (50%)</td></tr></table>>];
+  SeniorFee [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3"><tr><td><b>SeniorFee</b> (70%)</td></tr></table>>];
+  PaymentFactory [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4"><tr><td bgcolor="#FFF3E0"><b>PaymentFactory</b><br/><i>«Factory»</i></td></tr><tr><td align="left">- methods: dict<br align="left"/></td></tr><tr><td align="left">+ create(method): PaymentMethod<br align="left"/></td></tr></table>>];
+  PaymentMethod [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4"><tr><td bgcolor="#FFF3E0"><i>«abstract»</i><br/><b>PaymentMethod</b></td></tr><tr><td align="left">+ pay(amount, details): str<br align="left"/></td></tr></table>>];
+  Cash [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3"><tr><td><b>CashPayment</b></td></tr></table>>];
+  Card [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3"><tr><td><b>CardPayment</b></td></tr></table>>];
+  Bkash [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3"><tr><td><b>BkashPayment</b></td></tr></table>>];
+  Nagad [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3"><tr><td><b>NagadPayment</b></td></tr></table>>];
+
+  edge [arrowhead=vee];
+  AppointmentService -> EventBus [label="publishes"];
+  EventBus -> BillingService [style=dashed, label="notifies"];
+  EventBus -> NotificationService [style=dashed, label="notifies"];
+  BillingService -> PaymentFactory;
+  BillingService -> FeeRule [style=dashed, label="uses"];
+  PaymentFactory -> PaymentMethod [style=dashed, label="creates"];
+  {PatientService DoctorService AppointmentService BillingService NotificationService} -> Repository [style=dashed];
+  Repository -> DB;
+  edge [arrowhead=onormal];
+  StandardFee -> FeeRule; FollowUpFee -> FeeRule; SeniorFee -> FeeRule;
+  Cash -> PaymentMethod; Card -> PaymentMethod; Bkash -> PaymentMethod; Nagad -> PaymentMethod;
+}

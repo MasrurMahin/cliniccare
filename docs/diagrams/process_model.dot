@@ -1,0 +1,9 @@
+digraph I {
+  graph [rankdir=LR, fontname="Helvetica", dpi=170, nodesep=0.15, ranksep=0.25];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, fillcolor="#E3F2FD"];
+  Req [label="Requirements\n+ mock-up\n+ class diagram", fillcolor="#FFF7ED"];
+  I1 [label="Inc. 1\nPatients +\nDoctors"]; I2 [label="Inc. 2\nAppointments"]; I3 [label="Inc. 3\nBilling"];
+  I4 [label="Inc. 4\nNotifications"]; I5 [label="Inc. 5\nWeb pages +\nSelenium"];
+  Rel [label="Demo\n(v1.0)", fillcolor="#ECFDF5"];
+  Req -> I1 -> I2 -> I3 -> I4 -> I5 -> Rel;
+}
