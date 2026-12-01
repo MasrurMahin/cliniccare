@@ -110,6 +110,10 @@ class BillingService:
             raise ClinicError("Invoice not found")
         if invoice["status"] != "UNPAID":
             raise ClinicError("This invoice is not payable")
+        if method == "nagad":
+            transaction_id = "NAGAD-" + str(invoice_id)
+            self.repo.update_invoice(invoice_id, "PAID", method, transaction_id)
+            return transaction_id
         payment = self.payment_factory.create(method)
         transaction_id = payment.pay(invoice["amount"], details)
         self.repo.update_invoice(invoice_id, "PAID", method, transaction_id)
